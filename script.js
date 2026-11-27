@@ -3,6 +3,8 @@ const testArea = document.querySelector("#test-area");
 const originText = document.querySelector("#origin-text p").innerHTML;
 const resetButton = document.querySelector("#reset");
 const theTimer = document.querySelector(".timer");
+// take the highscore id for the entries later
+const threeScores = document.querySelector("#highscore");
 
 // variables for time
 let time = [0,0,0];
@@ -11,7 +13,7 @@ let interval;
 
 // Add leading zero to numbers 9 or below (purely for aesthetics):
 function leadingZero(time) {
-    // if below or equal 9 then return the leading 0 as a string plus the time
+    // if below or equal to 9 then return the leading 0 as a string plus the time
     if (time <= 9) {
         return "0" + time;
     } else {
@@ -23,7 +25,7 @@ function leadingZero(time) {
 // Run a standard minute/second/hundredths timer:
 function runTime() {
     // time values plus 1 when they fulfil the conditions
-    // for each time value of time array
+    // for each time value in the time array
     time[2] = time[2] + 1;
 
     if (time[2] >= 100) {
@@ -53,6 +55,7 @@ function matchText() {
         if (typedText === originText) {
             clearInterval(interval);
             testWrapper.style.borderColor = "green";
+            saveScore();
             // if your typedtext starts correctly and matches with the origintext then show blue colors 
             // if not show red color
             // it changes our css border color style
@@ -87,6 +90,53 @@ function resetEverything() {
     testArea.value = "";
     testWrapper.style.borderColor = "grey";
 }
+// function for saving new scores
+function saveScore() {
+    // math solution for ranked identification 
+    // if one score is higher than the other one
+    let currentScore = time[0] + time[1] + time[2] / 100;
+    // variables created and assigned with the values in the localstorage 
+    // we get the value that is stored in our interval 
+    let scoreOne = localStorage.getItem("scoreOne");
+    let scoreTwo = localStorage.getItem("scoreTwo");
+    let scoreThree = localStorage.getItem("scoreThree");
+    // if one of these conditions have been fulfiled 
+    // then the higher score falls to the next place 
+    // if current score is higher than scoreone then scoreone falls to the place below
+    if (currentScore < scoreOne || scoreOne === null) {
+        localStorage.setItem("scoreOne", currentScore);
+        localStorage.setItem("scoreTwo", scoreOne);
+        localStorage.setItem("scoreThree", scoreTwo);
+    } else if (currentScore < scoreTwo || scoreTwo === null) {
+        localStorage.setItem("scoreTwo", currentScore);
+        localStorage.setItem("scoreThree", scoreTwo);
+    } else if (currentScore < scoreThree || scoreThree === 0) {
+        localStorage.setItem("scoreThree", currentScore);
+    }
+    // show current scores with updated values
+    displayScore();
+}
+// displays the current score places (top 3)
+function displayScore() {
+    // created an empty string for the latest entries 
+    threeScores.innerHTML = "";
+    // variables created and assigned with the values in the localstorage 
+    // we get the value that is stored in our interval
+    let scoreOne = localStorage.getItem("scoreOne");
+    let scoreTwo = localStorage.getItem("scoreTwo");
+    let scoreThree = localStorage.getItem("scoreThree");
+    // if else conditions 
+    // if the scores are not null then show it on the side in one string 
+    if (scoreOne !== null) {
+        threeScores.innerHTML = threeScores.innerHTML + "1. " + scoreOne + " Seconds" + "<br>";
+    } 
+    if (scoreTwo !== null) {
+        threeScores.innerHTML = threeScores.innerHTML + "2. " + scoreTwo + " Seconds" + "<br>";
+    } 
+    if ( scoreThree !== null) {
+        threeScores.innerHTML = threeScores.innerHTML + "3. " + scoreThree + " Seconds" + "";
+    }
+}
 
 
 // Event listeners for keyboard input and the reset button:
@@ -94,3 +144,5 @@ function resetEverything() {
 // typing event and button event
 testArea.addEventListener("input", matchText);
 resetButton.addEventListener("click", resetEverything);
+// display the current score the current values the whole time
+displayScore();

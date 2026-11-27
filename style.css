@@ -186,3 +186,16 @@ body {
     color: white;
     background-color: #E95D0F;
 }
+
+/* css adjustments for font font color and item position */
+.score {
+    text-align: center;
+}
+
+.score h2 {
+    color: green;
+}
+
+.score ul {
+    color: red;
+}
