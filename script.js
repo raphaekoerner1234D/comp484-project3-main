@@ -46,13 +46,13 @@ function runTime() {
 function matchText() {
     let typedText = testArea.value;
     // if length is empty then show grey borders
-    if (typedText.length === 0){
+    if (typedText.length == 0){
         testWrapper.style.borderColor = "grey";
         // if length is not empty then start timer function
     }else {
         startTimer();
         // if typedtext equals origintext then clear interval and show green borders
-        if (typedText === originText) {
+        if (typedText == originText) {
             clearInterval(interval);
             testWrapper.style.borderColor = "green";
             saveScore();
@@ -103,14 +103,14 @@ function saveScore() {
     // if one of these conditions have been fulfiled 
     // then the higher score falls to the next place 
     // if current score is higher than scoreone then scoreone falls to the place below
-    if (currentScore < scoreOne || scoreOne === null) {
+    if (currentScore < scoreOne || scoreOne == null) {
         localStorage.setItem("scoreOne", currentScore);
         localStorage.setItem("scoreTwo", scoreOne);
         localStorage.setItem("scoreThree", scoreTwo);
-    } else if (currentScore < scoreTwo || scoreTwo === null) {
+    } else if (currentScore < scoreTwo || scoreTwo == null) {
         localStorage.setItem("scoreTwo", currentScore);
         localStorage.setItem("scoreThree", scoreTwo);
-    } else if (currentScore < scoreThree || scoreThree === 0) {
+    } else if (currentScore < scoreThree || scoreThree == null) {
         localStorage.setItem("scoreThree", currentScore);
     }
     // show current scores with updated values
@@ -127,13 +127,13 @@ function displayScore() {
     let scoreThree = localStorage.getItem("scoreThree");
     // if else conditions 
     // if the scores are not null then show it on the side in one string 
-    if (scoreOne !== null) {
+    if (scoreOne != null) {
         threeScores.innerHTML = threeScores.innerHTML + "1. " + scoreOne + " Seconds" + "<br>";
     } 
-    if (scoreTwo !== null) {
+    if (scoreTwo != null) {
         threeScores.innerHTML = threeScores.innerHTML + "2. " + scoreTwo + " Seconds" + "<br>";
     } 
-    if ( scoreThree !== null) {
+    if ( scoreThree != null) {
         threeScores.innerHTML = threeScores.innerHTML + "3. " + scoreThree + " Seconds" + "";
     }
 }
