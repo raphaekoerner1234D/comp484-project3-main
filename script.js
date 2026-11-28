@@ -1,6 +1,8 @@
 const testWrapper = document.querySelector(".test-wrapper");
 const testArea = document.querySelector("#test-area");
-const originText = document.querySelector("#origin-text p").innerHTML;
+/*const originText = document.querySelector("#origin-text p").innerHTML;*/
+// created a new origin text but i used let for updating of ms tring values
+let originText = document.querySelector("#origin-text p").innerHTML;
 const resetButton = document.querySelector("#reset");
 const theTimer = document.querySelector(".timer");
 // take the highscore id for the entries later
@@ -10,6 +12,26 @@ const threeScores = document.querySelector("#highscore");
 let time = [0,0,0];
 // time interval undefined
 let interval;
+
+// paragraph variables for random paragraphs
+let paragraphOne = "Hello";
+let paragraphTwo = "bye";
+let paragraphThree = "cool";
+let paragraphFour = "java";
+let paragraphFive = "python";
+// created an array for my paragraphs
+let randomText = [paragraphOne, paragraphTwo, paragraphThree, paragraphFour, paragraphFive];
+// function for picking a random paragraph
+function randomTextGenerator() {
+    // used math floor for whole integer values
+    // used math random for picking a random value between 0 and 4 
+    // the random value is within my array length
+    let randomParagraphNumber = Math.floor(Math.random() * randomText.length);
+    // my origin text get a new paragraph by random number
+    originText = randomText[randomParagraphNumber];  
+    // it changes the string html paragraph on the site for a new test
+    document.querySelector("#origin-text p").innerHTML = originText;
+}
 
 // Add leading zero to numbers 9 or below (purely for aesthetics):
 function leadingZero(time) {
@@ -71,7 +93,7 @@ function matchText() {
 // Start the timer:
 function startTimer() {
     // interval is undefined it means this function repeats itself 10 ms by 10 ms
-    if (!interval) {
+    if (interval == undefined) {
         interval = setInterval(runTime, 10);
     }
 }
@@ -82,7 +104,7 @@ function resetEverything() {
     // clear the current interval 
     clearInterval(interval);
     // set null for interval and reset the current time to 00
-    interval = null;
+    interval = undefined;
     time = [0,0,0];
     // set 00 as a string for the timer 
     theTimer.innerHTML = "00:00:00";
@@ -137,12 +159,14 @@ function displayScore() {
         threeScores.innerHTML = threeScores.innerHTML + "3. " + scoreThree + " Seconds" + "";
     }
 }
-
-
+// it executes this function after the site has been loaded
+randomTextGenerator();
 // Event listeners for keyboard input and the reset button:
 // trigger "input" and "click" events to execute these functions
 // typing event and button event
 testArea.addEventListener("input", matchText);
 resetButton.addEventListener("click", resetEverything);
+// an listener for the button after the button has been clicked the random text generator changes the string value
+resetButton.addEventListener("click", randomTextGenerator);
 // display the current score the current values the whole time
 displayScore();
