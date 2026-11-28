@@ -199,3 +199,21 @@ body {
 .score ul {
     color: red;
 }
+/* css adjustments for front color and text position*/
+.wpm {
+    text-align: center;
+}
+.wpm h2 {
+    color: green;
+}
+.wpm p {
+    color: red;
+}
+/* counter position*/
+.missCounter {
+    text-align: center;
+}
+/* counter color*/
+.missCounter p {
+    color: red;
+}

@@ -7,11 +7,17 @@ const resetButton = document.querySelector("#reset");
 const theTimer = document.querySelector(".timer");
 // take the highscore id for the entries later
 const threeScores = document.querySelector("#highscore");
+// take the wpmMetric id for the entries later
+const wordsPerMinute = document.querySelector("#wpmMetric");
+// takes the misMatch id for the counter
+const mistakes = document.querySelector("#misMatch");
 
 // variables for time
 let time = [0,0,0];
 // time interval undefined
 let interval;
+// variable for mistakes
+let missCounter = 0;
 
 // paragraph variables for random paragraphs
 let paragraphOne = "Hello";
@@ -31,6 +37,24 @@ function randomTextGenerator() {
     originText = randomText[randomParagraphNumber];  
     // it changes the string html paragraph on the site for a new test
     document.querySelector("#origin-text p").innerHTML = originText;
+}
+// function for calculating the metric for words per minute
+function calculateWPM() {
+    // variables for calculating
+    // get the originText and time values for the metric
+    let wordLength = originText.length;
+    let secondsLength = time[0] + time[1] + time[2] / 100;
+    // math solution for calculating the metric
+    metricCalculation = (wordLength / 5) / (secondsLength / 60);
+    // show it on the site
+    wordsPerMinute.innerHTML = wordsPerMinute.innerHTML + "WPM: " + metricCalculation + " ";
+}
+// function for mistakes
+function misMatching() {
+    // counter plus 1 for each mistake
+    missCounter = missCounter + 1;
+    // show it on site
+    mistakes.innerHTML = "Counter: " + missCounter + " ";
 }
 
 // Add leading zero to numbers 9 or below (purely for aesthetics):
@@ -78,6 +102,8 @@ function matchText() {
             clearInterval(interval);
             testWrapper.style.borderColor = "green";
             saveScore();
+            // execute the metric function
+            calculateWPM();
             // if your typedtext starts correctly and matches with the origintext then show blue colors 
             // if not show red color
             // it changes our css border color style
@@ -85,6 +111,7 @@ function matchText() {
             testWrapper.style.borderColor = "blue";
         }else {
             testWrapper.style.borderColor = "red";
+            misMatching();
         }
     }
 }
@@ -103,6 +130,11 @@ function startTimer() {
 function resetEverything() {
     // clear the current interval 
     clearInterval(interval);
+    // execute the metric function
+    calculateWPM();
+    // reset counter 
+    missCounter = 0;
+    mistakes.innerHTML = "Counter: " + missCounter + " ";
     // set null for interval and reset the current time to 00
     interval = undefined;
     time = [0,0,0];
