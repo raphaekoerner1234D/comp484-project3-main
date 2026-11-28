@@ -47,7 +47,7 @@ function calculateWPM() {
     // math solution for calculating the metric
     metricCalculation = (wordLength / 5) / (secondsLength / 60);
     // show it on the site
-    wordsPerMinute.innerHTML = wordsPerMinute.innerHTML + "WPM: " + metricCalculation + " ";
+    wordsPerMinute.innerHTML = "WPM: " + metricCalculation + " ";
 }
 // function for mistakes
 function misMatching() {
@@ -130,8 +130,8 @@ function startTimer() {
 function resetEverything() {
     // clear the current interval 
     clearInterval(interval);
-    // execute the metric function
-    calculateWPM();
+    // reset the metric funtion to 0 
+    wordsPerMinute.innerHTML = "WPM: " + "00 ";
     // reset counter 
     missCounter = 0;
     mistakes.innerHTML = "Counter: " + missCounter + " ";
